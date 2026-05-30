@@ -1,0 +1,12 @@
+[
+    {
+        "slug": "causal_visual_reasoning",
+        "title": "Causal Visual Reasoning",
+        "summary": "What is the role of rope in causal visual reasoning?",
+        "date": "2026-05-30",
+        "tags": ["video-models", "autoregressive-models"],
+        "cover": "./posts/figures/cover/causal_visual_reasoning.png",
+        "emoji": "Σ",
+        "source": "posts/causal_visual_reasoning.md"
+    }
+]

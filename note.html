@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note — Junyi Chen</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- markdown + math + code highlighting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/github.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
+
+    <link rel="stylesheet" href="./assets/site.css">
+</head>
+<body class="reading">
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ================== TOP NAV ================== -->
+    <nav class="topnav" id="topnav">
+        <a href="https://sotamak1r.github.io/" class="brand">
+            <span class="brand-dot"></span>
+            Junyi Chen
+        </a>
+        <div class="topnav-links">
+            <!-- <a href="https://sotamak1r.github.io/#research">Research</a>
+            <a href="https://sotamak1r.github.io/#publications">Publications</a>
+            <a href="https://sotamak1r.github.io/#projects">Projects</a>
+            <a href="https://sotamak1r.github.io/#experience">Experience</a> -->
+            <a href="./" class="active">Notes</a>
+        </div>
+    </nav>
+
+    <main id="top">
+
+    <article class="note-article">
+        <a href="./" class="back-link reveal">
+            <span class="arrow">←</span> All notes
+        </a>
+
+        <header class="note-header reveal">
+            <div class="note-meta-line">
+                <span id="metaDate" class="meta-pill">—</span>
+                <span id="metaRead" class="meta-pill ghost"></span>
+                <span id="metaTags" class="meta-tags"></span>
+            </div>
+            <h1 id="noteTitle" class="note-h1"><span class="accent-italic">Loading…</span></h1>
+            <p id="noteSummary" class="note-lede"></p>
+        </header>
+
+        <div id="content" class="markdown-body reveal">
+            <p style="color:var(--muted);font-family:'JetBrains Mono', monospace;">// Loading note…</p>
+        </div>
+
+        <nav class="note-footer-nav reveal">
+            <a href="./" class="btn btn-ghost"><span class="arrow">←</span> Back to all notes</a>
+            <a id="editLink" href="#" class="btn btn-primary" target="_blank" rel="noopener">
+                Edit on GitHub <span class="arrow">↗</span>
+            </a>
+        </nav>
+    </article>
+
+    <!-- floating Table of Contents -->
+    <aside class="toc" id="toc"></aside>
+
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-meta">© Junyi Chen · <a href="mailto:chenjunyi.work@gmail.com">chenjunyi.work@gmail.com</a></div>
+            <div class="footer-meta">
+                <a href="https://github.com/SOTAMak1r/notes"><i class="fab fa-github"></i> Source on GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="totop" id="totop" aria-label="Back to top">↑</button>
+
+    <script src="./assets/site.js"></script>
+    <script>
+    // ---------- get slug from URL ----------
+    var params = new URLSearchParams(window.location.search);
+    var slug = params.get('p') || params.get('note') || '';
+    var GH_REPO = 'SOTAMak1r/notes';   // <-- change if you fork
+
+    if (!slug) {
+        document.getElementById('content').innerHTML =
+            '<div class="empty-state"><div class="empty-emoji">?</div>' +
+            '<p>No note specified. Go back to <a href="./">the index</a>.</p></div>';
+    } else {
+        // wait for marked / katex / hljs to load
+        window.addEventListener('load', function() {
+            Promise.all([
+                fetch('./notes.json?_=' + Date.now()).then(function(r) { return r.json(); }),
+                fetch('./posts/' + slug + '.md?_=' + Date.now()).then(function(r) {
+                    if (!r.ok) throw new Error('Note not found: ' + slug);
+                    return r.text();
+                })
+            ]).then(function(res) {
+                var meta = (res[0] || []).find(function(n) { return n.slug === slug; }) || {};
+                var md   = res[1];
+                renderNote(meta, md);
+            }).catch(function(err) {
+                document.getElementById('content').innerHTML =
+                    '<div class="empty-state"><div class="empty-emoji">!</div>' +
+                    '<p>Failed to load note.<br>' + err.message + '</p></div>';
+            });
+        });
+    }
+
+    function renderNote(meta, md) {
+        // ---------- header meta ----------
+        document.title = (meta.title || slug) + ' — Notes · Junyi Chen';
+        document.getElementById('noteTitle').innerHTML = meta.title || slug;
+        document.getElementById('noteSummary').textContent = meta.summary || '';
+        document.getElementById('metaDate').textContent = meta.date || '—';
+        var rt = document.getElementById('metaRead');
+        if (meta.readTime) rt.textContent = meta.readTime; else rt.style.display = 'none';
+        document.getElementById('metaTags').innerHTML = (meta.tags || []).map(function(t) {
+            return '<span class="note-tag">#' + t + '</span>';
+        }).join('');
+
+        // ---------- edit link ----------
+        var sourcePath = meta.source || ('posts/' + slug + '.md');
+        document.getElementById('editLink').href =
+            'https://github.com/' + GH_REPO + '/edit/main/' + sourcePath;
+
+        // ---------- markdown render ----------
+        // Pre-process: protect $$...$$ and $...$ blocks from marked's escaping
+        // Use placeholders, restore after marked + then let KaTeX render.
+        var mathStore = [];
+        function stash(s) { mathStore.push(s); return '@@MATH' + (mathStore.length - 1) + '@@'; }
+        // block math: $$ ... $$
+        md = md.replace(/\$\$([\s\S]+?)\$\$/g, function(_, m) { return stash('$$' + m + '$$'); });
+        // inline math: $...$  (avoid escaped \$)
+        md = md.replace(/(^|[^\\])\$([^\$\n]+?)\$/g, function(_, p, m) {
+            return p + stash('$' + m + '$');
+        });
+
+        // Configure marked
+        marked.setOptions({
+            breaks: false,
+            gfm: true,
+            headerIds: true,
+            mangle: false,
+            highlight: function(code, lang) {
+                if (window.hljs) {
+                    try {
+                        return lang && hljs.getLanguage(lang)
+                            ? hljs.highlight(code, { language: lang }).value
+                            : hljs.highlightAuto(code).value;
+                    } catch (e) {}
+                }
+                return code;
+            }
+        });
+
+        var html = marked.parse(md);
+        // restore math
+        html = html.replace(/@@MATH(\d+)@@/g, function(_, i) { return mathStore[+i]; });
+
+        // Patch image src: relative paths → resolve against /posts/figures
+        html = html.replace(/<img\s+([^>]*?)src="(?!https?:|\/|data:)([^"]+)"([^>]*)>/g,
+            function(m, attrs, src, tail) {
+                // allow ./figures/... or figures/...
+                var clean = src.replace(/^\.\//, '');
+                var fullSrc = /^https?:|^\//.test(src) ? src : './posts/' + clean;
+
+                // If the "image" is actually a video file, render a <video> instead.
+                // Also pull the alt="..." out as a <figcaption>.
+                var altMatch = (attrs + tail).match(/alt="([^"]*)"/);
+                var caption = altMatch ? altMatch[1] : '';
+
+                if (/\.(mp4|webm|mov|m4v|ogv)(\?|#|$)/i.test(fullSrc)) {
+                    var fig = '<figure class="md-video">' +
+                              '<video src="' + fullSrc + '" controls muted playsinline loop preload="metadata"></video>' +
+                              (caption ? '<figcaption>' + caption + '</figcaption>' : '') +
+                              '</figure>';
+                    return fig;
+                }
+                var imgTag = '<img ' + attrs + 'src="' + fullSrc + '" loading="lazy"' + tail + '>';
+                if (caption) {
+                    return '<figure class="md-figure">' + imgTag +
+                           '<figcaption>' + caption + '</figcaption></figure>';
+                }
+                return imgTag;
+            });
+
+        var contentEl = document.getElementById('content');
+        contentEl.innerHTML = html;
+
+        // ---------- KaTeX auto-render ----------
+        if (window.renderMathInElement) {
+            renderMathInElement(contentEl, {
+                delimiters: [
+                    { left: '$$', right: '$$', display: true },
+                    { left: '$',  right: '$',  display: false }
+                ],
+                throwOnError: false,
+                strict: false
+            });
+        }
+
+        // ---------- highlight code (in case highlight didn't run during parse) ----------
+        if (window.hljs) {
+            contentEl.querySelectorAll('pre code').forEach(function(el) {
+                try { hljs.highlightElement(el); } catch (e) {}
+            });
+        }
+
+        // ---------- inject anchors + build TOC ----------
+        var headings = contentEl.querySelectorAll('h2, h3');
+        var toc = document.getElementById('toc');
+        if (!headings.length) { toc.style.display = 'none'; return; }
+        var tocHtml = '<div class="toc-title">On this page</div><ul>';
+        headings.forEach(function(h, i) {
+            var id = h.id || ('h-' + i);
+            h.id = id;
+            // anchor link
+            var a = document.createElement('a');
+            a.className = 'heading-anchor';
+            a.href = '#' + id;
+            a.textContent = '#';
+            h.appendChild(a);
+            tocHtml += '<li class="lvl-' + h.tagName.toLowerCase() + '">' +
+                       '<a href="#' + id + '">' + h.textContent.replace(/#$/, '').trim() + '</a></li>';
+        });
+        tocHtml += '</ul>';
+        toc.innerHTML = tocHtml;
+
+        // scroll-spy
+        var tocLinks = toc.querySelectorAll('a');
+        var spy = new IntersectionObserver(function(entries) {
+            entries.forEach(function(en) {
+                if (en.isIntersecting) {
+                    tocLinks.forEach(function(a) { a.classList.remove('active'); });
+                    var match = toc.querySelector('a[href="#' + en.target.id + '"]');
+                    if (match) match.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-30% 0px -60% 0px' });
+        headings.forEach(function(h) { spy.observe(h); });
+
+        // reveal
+        contentEl.classList.add('in');
+    }
+    </script>
+</body>
+</html>

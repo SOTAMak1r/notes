@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes — Junyi Chen</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ================== TOP NAV ================== -->
+    <nav class="topnav" id="topnav">
+        <a href="https://sotamak1r.github.io/" class="brand">
+            <span class="brand-dot"></span>
+            Junyi Chen
+        </a>
+        <div class="topnav-links">
+            <!-- <a href="https://sotamak1r.github.io/#research">Research</a>
+            <a href="https://sotamak1r.github.io/#publications">Publications</a>
+            <a href="https://sotamak1r.github.io/#projects">Projects</a>
+            <a href="https://sotamak1r.github.io/#experience">Experience</a> -->
+            <a href="./" class="active">Notes</a>
+        </div>
+    </nav>
+
+    <main id="top">
+
+    <!-- ================== HERO ================== -->
+    <section class="hero notes-hero">
+        <div class="reveal">
+            <div class="hero-tag">
+                <span class="pill">NOTES</span>
+                <span>Thoughts, paper readings & technical write-ups</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="first">A collection of —</span>
+                <!-- <span class="name-line"><span class="accent-word">Reading</span></span>
+                <span class="name-line">notes &amp; <span class="underline-wavy">papers</span>.</span> -->
+                <span class="name-line"><span class="accent-word">Notes</span></span>
+            </h1>
+            <p class="hero-sub">
+                Working notes on <strong>world models</strong>, <strong>video generation</strong>,
+                <strong>multi-modal learning</strong> and other topics I'm currently digging into.
+                Most posts are written-as-I-learn — expect rough edges, but also fresh thinking.
+            </p>
+        </div>
+    </section>
+
+    <!-- ================== SEARCH + TAG FILTER ================== -->
+    <section id="filters" class="reveal" style="padding-top:0;">
+        <div class="notes-controls">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" type="text" placeholder="Search notes by title, tag or summary…" autocomplete="off"/>
+            </div>
+            <div class="tag-list" id="tagList"></div>
+        </div>
+    </section>
+
+    <!-- ================== NOTE LIST ================== -->
+    <section id="notes" class="reveal">
+        <div class="eyebrow"><span class="num">01</span> All notes</div>
+        <div class="section-head">
+            <h2 class="section-title"><span class="accent-italic">Latest writing</span>.</h2>
+            <span class="note" id="noteCount">— posts</span>
+        </div>
+
+        <div class="note-grid" id="noteGrid">
+            <!-- injected by JS -->
+        </div>
+        <div id="emptyState" class="empty-state" style="display:none;">
+            <div class="empty-emoji">∅</div>
+            <p>No notes match your filter. Try another keyword or tag.</p>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- ================== FOOTER ================== -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-meta">© Junyi Chen · <a href="mailto:chenjunyi.work@gmail.com">chenjunyi.work@gmail.com</a></div>
+            <div class="footer-meta">
+                <a href="https://github.com/SOTAMak1r/notes"><i class="fab fa-github"></i> Source on GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="totop" id="totop" aria-label="Back to top">↑</button>
+
+    <!-- ================== SCRIPTS ================== -->
+    <script src="./assets/site.js"></script>
+    <script>
+    // ---------- load notes index ----------
+    fetch('./notes.json?_=' + Date.now())
+        .then(function(r) { return r.json(); })
+        .then(function(notes) {
+            // sort by date desc
+            notes.sort(function(a, b) {
+                return (b.date || '').localeCompare(a.date || '');
+            });
+            window.__NOTES__ = notes;
+            renderNotes(notes);
+            renderTags(notes);
+        })
+        .catch(function(err) {
+            document.getElementById('noteGrid').innerHTML =
+                '<div class="empty-state"><div class="empty-emoji">!</div>' +
+                '<p>Failed to load <code>notes.json</code>.<br>' + err.message + '</p></div>';
+        });
+
+    var activeTag = null;
+
+    function renderNotes(list) {
+        var grid = document.getElementById('noteGrid');
+        var empty = document.getElementById('emptyState');
+        var count = document.getElementById('noteCount');
+
+        count.textContent = list.length + (list.length === 1 ? ' post' : ' posts');
+
+        if (!list.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
+        empty.style.display = 'none';
+
+        grid.innerHTML = list.map(function(n, i) {
+            var pad = String(i + 1).padStart(2, '0');
+            var cover = n.cover
+                ? '<img src="' + n.cover + '" alt="" loading="lazy">'
+                : '<div class="cover-fallback"><span>' + (n.emoji || '✦') + '</span></div>';
+            var tags = (n.tags || []).map(function(t) {
+                return '<span class="note-tag">#' + t + '</span>';
+            }).join('');
+            return '' +
+                '<a class="note-card" href="./note.html?p=' + encodeURIComponent(n.slug) + '">' +
+                    '<span class="note-idx">№ ' + pad + '</span>' +
+                    '<div class="note-cover">' + cover + '</div>' +
+                    '<div class="note-body">' +
+                        '<div class="note-meta">' +
+                            '<span class="note-date">' + (n.date || '—') + '</span>' +
+                            (n.readTime ? '<span class="note-dot">·</span><span>' + n.readTime + '</span>' : '') +
+                        '</div>' +
+                        '<h3 class="note-title">' + n.title + '</h3>' +
+                        '<p class="note-summary">' + (n.summary || '') + '</p>' +
+                        '<div class="note-tags">' + tags + '</div>' +
+                    '</div>' +
+                '</a>';
+        }).join('');
+    }
+
+    function renderTags(notes) {
+        var all = {};
+        notes.forEach(function(n) {
+            (n.tags || []).forEach(function(t) { all[t] = (all[t] || 0) + 1; });
+        });
+        var arr = Object.keys(all).sort(function(a, b) { return all[b] - all[a]; });
+        var box = document.getElementById('tagList');
+        box.innerHTML =
+            '<button class="tag-btn active" data-tag="">All <span>·</span> ' + notes.length + '</button>' +
+            arr.map(function(t) {
+                return '<button class="tag-btn" data-tag="' + t + '">#' + t + ' <span>·</span> ' + all[t] + '</button>';
+            }).join('');
+        box.querySelectorAll('.tag-btn').forEach(function(b) {
+            b.addEventListener('click', function() {
+                box.querySelectorAll('.tag-btn').forEach(function(x) { x.classList.remove('active'); });
+                b.classList.add('active');
+                activeTag = b.dataset.tag || null;
+                applyFilter();
+            });
+        });
+    }
+
+    function applyFilter() {
+        var q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+        var list = (window.__NOTES__ || []).filter(function(n) {
+            if (activeTag && (n.tags || []).indexOf(activeTag) === -1) return false;
+            if (!q) return true;
+            var hay = [n.title, n.summary, (n.tags || []).join(' ')].join(' ').toLowerCase();
+            return hay.indexOf(q) !== -1;
+        });
+        renderNotes(list);
+    }
+    document.getElementById('searchInput').addEventListener('input', applyFilter);
+    </script>
+</body>
+</html>
