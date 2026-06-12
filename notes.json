@@ -8,35 +8,5 @@
         "cover": "./posts/figures/cover/causal_visual_reasoning.png",
         "emoji": "Σ",
         "source": "posts/causal_visual_reasoning.md"
-    },
-    {
-        "slug": "video_models",
-        "title": "Video Models",
-        "summary": "The summary of video models",
-        "date": "2026-06-01",
-        "tags": ["video-models", "paper-reading"],
-        "cover": "./posts/figures/cover/video_models.png",
-        "emoji": "Σ",
-        "source": "posts/video_models.md"
-    },
-    {
-        "slug": "joint_av",
-        "title": "Joint Audio-Video Generation",
-        "summary": "The summary of joint audio-video models",
-        "date": "2026-06-01",
-        "tags": ["video-models", "audio-video", "paper-reading"],
-        "cover": "./posts/figures/cover/joint_av.png",
-        "emoji": "Σ",
-        "source": "posts/joint_av.md"
-    },
-    {
-        "slug": "audio_for_videogen",
-        "title": "Audio in Video Generation",
-        "summary": "The usage of audio for video generation",
-        "date": "2026-06-01",
-        "tags": ["audio-video", "paper-reading"],
-        "cover": "./posts/figures/cover/audio_for_videogen.png",
-        "emoji": "Σ",
-        "source": "posts/audio_for_videogen.md"
     }
 ]
