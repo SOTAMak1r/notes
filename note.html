@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -97,16 +97,18 @@
     } else {
         // wait for marked / katex / hljs to load
         window.addEventListener('load', function() {
-            Promise.all([
-                fetch('./notes.json?_=' + Date.now()).then(function(r) { return r.json(); }),
-                fetch('./posts/' + slug + '.md?_=' + Date.now()).then(function(r) {
+            fetch('./notes.json?_=' + Date.now()).then(function(r) { return r.json(); }).then(function(notes) {
+                var meta = (notes || []).find(function(n) { return n.slug === slug; }) || {};
+                if (meta.format === 'html' && meta.href) {
+                    window.location.replace(meta.href);
+                    return null;
+                }
+                return fetch('./posts/' + slug + '.md?_=' + Date.now()).then(function(r) {
                     if (!r.ok) throw new Error('Note not found: ' + slug);
                     return r.text();
-                })
-            ]).then(function(res) {
-                var meta = (res[0] || []).find(function(n) { return n.slug === slug; }) || {};
-                var md   = res[1];
-                renderNote(meta, md);
+                }).then(function(md) {
+                    renderNote(meta, md);
+                });
             }).catch(function(err) {
                 document.getElementById('content').innerHTML =
                     '<div class="empty-state"><div class="empty-emoji">!</div>' +

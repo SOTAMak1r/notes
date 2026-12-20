@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -135,8 +135,9 @@
             var tags = (n.tags || []).map(function(t) {
                 return '<span class="note-tag">#' + t + '</span>';
             }).join('');
+            var href = n.href || './note.html?p=' + encodeURIComponent(n.slug);
             return '' +
-                '<a class="note-card" href="./note.html?p=' + encodeURIComponent(n.slug) + '">' +
+                '<a class="note-card" href="' + href + '">' +
                     '<span class="note-idx">№ ' + pad + '</span>' +
                     '<div class="note-cover">' + cover + '</div>' +
                     '<div class="note-body">' +

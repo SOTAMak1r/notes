@@ -1,5 +1,16 @@
 [
     {
+        "slug": "gpt-native-image",
+        "title": "GPT Native Image",
+        "summary": "A local, editable workflow for turning prompts and references into reproducible image projects.",
+        "date": "2026-12-20",
+        "tags": ["image-systems", "creative-tools", "reproducibility"],
+        "cover": "./gpt-native-image/assets/owl.png",
+        "emoji": "◐",
+        "format": "html",
+        "href": "./gpt-native-image/"
+    },
+    {
         "slug": "causal_visual_reasoning",
         "title": "Causal Visual Reasoning",
         "summary": "What is the role of rope in causal visual reasoning?",

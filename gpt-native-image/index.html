@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GPT Native Image is a local, editable workflow for turning prompts and references into reproducible image projects.">
+    <title>GPT Native Image — Notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
+    <link rel="stylesheet" href="./assets/gpt-native-image.css">
+</head>
+<body class="gni-page">
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <nav class="topnav" id="topnav">
+        <a href="https://sotamak1r.github.io/" class="brand">
+            <span class="brand-dot"></span>
+            Junyi Chen
+        </a>
+        <div class="topnav-links">
+            <a href="../">Notes</a>
+            <a href="#method" class="active">GPT Native Image</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="gni-hero reveal" id="top">
+            <div class="gni-kicker"><span class="gni-kicker-dot"></span> Research note · Image systems · 20 Dec 2026</div>
+            <div class="gni-hero-grid">
+                <div class="gni-hero-copy">
+                    <p class="gni-eyebrow">A local workflow for visual work</p>
+                    <h1>Image work that stays <em>editable.</em></h1>
+                    <p class="gni-lede">GPT Native Image turns a visual brief into a small production project. A planner chooses the scene structure, local Python renders the layers, and every result ships with the recipe, proof, and checks needed to revise it later.</p>
+                    <div class="gni-actions">
+                        <a class="gni-button gni-button-dark" href="https://github.com/SOTAMak1r/gpt-native-image" target="_blank" rel="noopener">Open the repository <span>↗</span></a>
+                        <a class="gni-button gni-button-light" href="#method">Read the method <span>↓</span></a>
+                    </div>
+                    <div class="gni-metrics" aria-label="Project metrics">
+                        <div><strong>PNG + ORA</strong><span>Every delivery stays editable</span></div>
+                        <div><strong>Local render</strong><span>Recipes replay offline</span></div>
+                        <div><strong>Protected edits</strong><span>Outside-zone checks included</span></div>
+                    </div>
+                </div>
+                <div class="gni-hero-art" aria-label="Layered owl illustration comparison">
+                    <div class="gni-art-label"><span>GNI / OWL-01</span><span>1024 × 1024</span></div>
+                    <div class="gni-art-frame">
+                        <img src="./assets/owl.png" alt="A layered owl illustration flying over patchwork fields">
+                        <div class="gni-art-note"><span class="gni-art-line"></span><span>authored layers<br><b>18 visible decisions</b></span></div>
+                    </div>
+                    <div class="gni-art-foot"><span>Rendered locally</span><span>Proof inspected</span><span>Recipe saved</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="gni-section gni-intro reveal" id="method">
+            <div class="gni-section-head">
+                <p class="gni-eyebrow">01 / The method</p>
+                <h2>Make the image a project, <em>not a dead end.</em></h2>
+            </div>
+            <div class="gni-method-grid">
+                <article class="gni-method-card">
+                    <span class="gni-step">01</span>
+                    <h3>Plan the scene</h3>
+                    <p>The planning model translates the brief into objects, positions, materials, masks, and edit boundaries. The decision is stored as JSON instead of disappearing into a single raster output.</p>
+                    <span class="gni-card-caption">Prompt → recipe</span>
+                </article>
+                <article class="gni-method-card gni-method-accent">
+                    <span class="gni-step">02</span>
+                    <h3>Render locally</h3>
+                    <p>Python composes source pixels, vector shapes, textures, and references into a layered image. The renderer writes a PNG for delivery and an OpenRaster stack for inspection.</p>
+                    <span class="gni-card-caption">Recipe → layers</span>
+                </article>
+                <article class="gni-method-card">
+                    <span class="gni-step">03</span>
+                    <h3>Verify the result</h3>
+                    <p>A proof image, masks, hashes, and outside-zone checks make the result inspectable. A revision can change one layer while the untouched source remains available.</p>
+                    <span class="gni-card-caption">Layers → proof</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="gni-section gni-process reveal">
+            <div class="gni-process-copy">
+                <p class="gni-eyebrow">02 / From brief to artifact</p>
+                <h2>One image, several useful <em>states.</em></h2>
+                <p>The useful unit is the project directory. It keeps the original request, source materials, recipe, rendered image, editable stack, and check report together. That makes experimentation reversible and handoff legible.</p>
+                <div class="gni-file-list">
+                    <div><code>recipe.json</code><span>the visual decisions</span></div>
+                    <div><code>image.png</code><span>the final delivery</span></div>
+                    <div><code>image.ora</code><span>the editable layer stack</span></div>
+                    <div><code>checks.json</code><span>the machine-readable proof</span></div>
+                </div>
+            </div>
+            <div class="gni-flow" aria-label="Project states">
+                <div class="gni-flow-item"><span class="gni-flow-number">A</span><div><strong>Brief</strong><small>subject, style, constraints</small></div></div>
+                <div class="gni-flow-connector"></div>
+                <div class="gni-flow-item"><span class="gni-flow-number">B</span><div><strong>Recipe</strong><small>layers, masks, references</small></div></div>
+                <div class="gni-flow-connector"></div>
+                <div class="gni-flow-item"><span class="gni-flow-number">C</span><div><strong>Proof</strong><small>pixels, bounds, hashes</small></div></div>
+                <div class="gni-flow-connector"></div>
+                <div class="gni-flow-item gni-flow-final"><span class="gni-flow-number">D</span><div><strong>Revision</strong><small>change one relevant layer</small></div></div>
+            </div>
+        </section>
+
+        <section class="gni-section gni-gallery reveal" id="examples">
+            <div class="gni-section-head gni-section-head-row">
+                <div><p class="gni-eyebrow">03 / Evidence in pixels</p><h2>Reconstruction before <em>intervention.</em></h2></div>
+                <p class="gni-section-aside">The edit path begins by preserving what is already visible. A new layer then owns the requested change.</p>
+            </div>
+            <div class="gni-gallery-grid">
+                <figure class="gni-gallery-large">
+                    <img src="./assets/headphones-trace.png" alt="Trace preview showing editable headphone layers">
+                    <figcaption><span>TRACE / CLASSIC.ORA</span><b>Source pixels remain available beneath the edit.</b></figcaption>
+                </figure>
+                <figure class="gni-gallery-small">
+                    <img src="./assets/headphones-source.png" alt="Original headphones illustration">
+                    <figcaption><span>INPUT</span><b>Original source</b></figcaption>
+                </figure>
+                <figure class="gni-gallery-small gni-gallery-highlight">
+                    <img src="./assets/headphones-edit.png" alt="Headphones with the right ear cup recolored teal">
+                    <figcaption><span>EDIT / ZONE LOCKED</span><b>Only the requested ear cup changes.</b></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="gni-dark-panel reveal">
+            <div class="gni-dark-label">A different contract with the image</div>
+            <div class="gni-dark-grid">
+                <h2>When the boundary matters, keep the boundary <em>visible.</em></h2>
+                <div class="gni-dark-copy">
+                    <p>GPT Native Image treats local edits as constrained operations. An allowed region selects what may change. A protected region locks what must survive. The final report measures the result outside the zone instead of asking the viewer to trust a visual impression.</p>
+                    <a href="https://github.com/SOTAMak1r/gpt-native-image/blob/main/.agents/skills/gpt-native-image/references/scenes.md" target="_blank" rel="noopener">Read the scene plans <span>↗</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="gni-section gni-evaluation reveal" id="evaluation">
+            <div class="gni-section-head">
+                <p class="gni-eyebrow">04 / Evaluation snapshot</p>
+                <h2>Measured as a system, <em>not a screenshot.</em></h2>
+            </div>
+            <div class="gni-score-grid">
+                <div class="gni-score-card"><span>Qwen-Image-Bench</span><strong>34.02</strong><small>/ 100 · 4,105 dimensions</small></div>
+                <div class="gni-score-card gni-score-accent"><span>RISEBench++</span><strong>46.67</strong><small>/ 100 · alternative judge protocol</small></div>
+                <div class="gni-score-card"><span>Paired editing</span><strong>15—5—5</strong><small>wins · ties · losses</small></div>
+            </div>
+            <p class="gni-evaluation-note">The paired study used 25 generation and 25 editing tasks. Delivery records, frozen inputs, cost accounting, and offline verification are included in the repository so the result can be inspected beyond the headline score.</p>
+        </section>
+
+        <section class="gni-section gni-code-section reveal">
+            <div class="gni-code-copy">
+                <p class="gni-eyebrow">05 / Replayable by design</p>
+                <h2>A result you can <em>run again.</em></h2>
+                <p>Plans are ordinary JSON. The same command can render a saved scene, change a single asset, or continue from the latest editable ORA project.</p>
+            </div>
+            <div class="gni-code-card">
+                <div class="gni-code-top"><span>terminal</span><button id="copyRecipe" type="button">Copy command</button></div>
+                <pre><code>python -B .agents/skills/gpt-native-image/scripts/compose.py \
+  out/edit --plan examples/headphones/plan.json</code></pre>
+                <div class="gni-code-result"><span class="gni-check">✓</span><span>image.png</span><span>image.ora</span><span>checks.json</span></div>
+            </div>
+        </section>
+
+        <section class="gni-final reveal">
+            <p class="gni-eyebrow">GPT Native Image</p>
+            <h2>Keep the image.<br><em>Keep the decisions.</em></h2>
+            <div class="gni-final-actions">
+                <a class="gni-button gni-button-dark" href="https://github.com/SOTAMak1r/gpt-native-image" target="_blank" rel="noopener">View the skill <span>↗</span></a>
+                <a class="gni-text-link" href="../">Back to notes <span>↗</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-meta">© Junyi Chen · <a href="mailto:chenjunyi.work@gmail.com">chenjunyi.work@gmail.com</a></div>
+            <div class="footer-meta"><a href="https://github.com/SOTAMak1r/notes"><i class="fab fa-github"></i> Source on GitHub</a></div>
+        </div>
+    </footer>
+
+    <button class="totop" id="totop" aria-label="Back to top">↑</button>
+    <script src="../assets/site.js"></script>
+    <script>
+        (function() {
+            var button = document.getElementById('copyRecipe');
+            if (!button || !navigator.clipboard) return;
+            button.addEventListener('click', function() {
+                navigator.clipboard.writeText('python -B .agents/skills/gpt-native-image/scripts/compose.py out/edit --plan examples/headphones/plan.json');
+                button.textContent = 'Copied';
+                window.setTimeout(function() { button.textContent = 'Copy command'; }, 1400);
+            });
+        })();
+    </script>
+</body>
+</html>
