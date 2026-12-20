@@ -23,6 +23,8 @@
         <div class="topnav-links">
             <a href="../">Notes</a>
             <a href="#method" class="active">GPT Native Image</a>
+            <a href="#models">Models</a>
+            <a href="#evaluation">Scores</a>
         </div>
     </nav>
 
@@ -126,6 +128,53 @@
             </div>
         </section>
 
+        <section class="gni-section gni-case-section reveal" id="cases">
+            <div class="gni-section-head gni-section-head-row">
+                <div><p class="gni-eyebrow">04 / More casework</p><h2>Four briefs, one <em>editable contract.</em></h2></div>
+                <p class="gni-section-aside">Each image below is a local render with a saved recipe, layered source, proof image, and machine-readable checks.</p>
+            </div>
+            <div class="gni-case-grid">
+                <figure class="gni-case-card gni-case-card-wide">
+                    <div class="gni-case-image"><img src="./assets/owl.png" alt="Linocut owl flying over patchwork wheat fields"></div>
+                    <figcaption><span>CASE / OWL-01</span><b>Original artwork</b><p>Seven authored layers turn a short brief into a complete linocut composition.</p></figcaption>
+                </figure>
+                <figure class="gni-case-card">
+                    <div class="gni-case-image"><img src="./assets/jellyfish.png" alt="Coral-orange luminous jellyfish rendered as a scientific plate"></div>
+                    <figcaption><span>CASE / MEDUSA-01</span><b>Material and glow</b><p>Fine tentacle paths, controlled bloom, and a plate-like palette remain separate decisions.</p></figcaption>
+                </figure>
+                <figure class="gni-case-card">
+                    <div class="gni-case-image"><img src="./assets/flask.png" alt="Teal ceramic flask with a walnut cap on a warm background"></div>
+                    <figcaption><span>CASE / FLASK-01</span><b>Object study</b><p>Shape, ceramic shading, cap texture, and soft window light are replayable layers.</p></figcaption>
+                </figure>
+                <figure class="gni-case-card gni-case-card-wide">
+                    <div class="gni-case-image"><img src="./assets/headphones-edit.png" alt="Headphones with only the right ear cup recolored teal"></div>
+                    <figcaption><span>CASE / EDIT-01</span><b>Protected local edit</b><p>The allowed mask owns one ear cup while the source stack keeps every untouched pixel available.</p></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="gni-section gni-model-section reveal" id="models">
+            <div class="gni-section-head gni-section-head-row">
+                <div><p class="gni-eyebrow">05 / Same brief, three planners</p><h2>Different models, <em>same renderer.</em></h2></div>
+                <p class="gni-section-aside">The crane brief, 1024 × 1024 canvas, palette, and local renderer stay fixed. Only the planning model changes.</p>
+            </div>
+            <div class="gni-model-grid">
+                <figure class="gni-model-card gni-model-card-featured">
+                    <div class="gni-model-image"><img src="./assets/crane-gpt63.png" alt="Red-crowned crane linocut generated from a GPT-6.3 Astra recipe"></div>
+                    <figcaption><span>GPT-6.3 Astra</span><b>Layered symmetry</b><p>More explicit feather cuts, centered body geometry, and a dense reflection field.</p></figcaption>
+                </figure>
+                <figure class="gni-model-card">
+                    <div class="gni-model-image"><img src="./assets/crane-opus.png" alt="Red-crowned crane linocut generated from a Claude Opus 5.5 recipe"></div>
+                    <figcaption><span>Claude Opus 5.5</span><b>Graphic restraint</b><p>A reduced silhouette with strong contrast and a quiet wetland horizon.</p></figcaption>
+                </figure>
+                <figure class="gni-model-card">
+                    <div class="gni-model-image"><img src="./assets/crane-sonnet.png" alt="Red-crowned crane linocut generated from a Claude Sonnet 5.5 recipe"></div>
+                    <figcaption><span>Claude Sonnet 5.5</span><b>Decorative detail</b><p>More marks in the moon, wings, and water make the poster feel richly patterned.</p></figcaption>
+                </figure>
+            </div>
+            <div class="gni-model-note"><span class="gni-model-note-mark">READ THE IMAGE</span><p>This is an exploratory same-brief comparison, not a leaderboard. The visible difference comes from how each planner turns the brief into layers, geometry, and texture. The result suggests that stronger planning models can express more of the brief through the native workflow, while the renderer and output size remain constant.</p></div>
+        </section>
+
         <section class="gni-dark-panel reveal">
             <div class="gni-dark-label">A different contract with the image</div>
             <div class="gni-dark-grid">
@@ -139,20 +188,43 @@
 
         <section class="gni-section gni-evaluation reveal" id="evaluation">
             <div class="gni-section-head">
-                <p class="gni-eyebrow">04 / Evaluation snapshot</p>
-                <h2>Measured as a system, <em>not a screenshot.</em></h2>
+                <p class="gni-eyebrow">06 / Evaluation snapshot</p>
+                <h2>Read the score in <em>context.</em></h2>
             </div>
             <div class="gni-score-grid">
                 <div class="gni-score-card"><span>Qwen-Image-Bench</span><strong>34.02</strong><small>/ 100 · 4,105 dimensions</small></div>
                 <div class="gni-score-card gni-score-accent"><span>RISEBench++</span><strong>46.67</strong><small>/ 100 · alternative judge protocol</small></div>
                 <div class="gni-score-card"><span>Paired editing</span><strong>15—5—5</strong><small>wins · ties · losses</small></div>
             </div>
-            <p class="gni-evaluation-note">The paired study used 25 generation and 25 editing tasks. Delivery records, frozen inputs, cost accounting, and offline verification are included in the repository so the result can be inspected beyond the headline score.</p>
+            <div class="gni-eval-grid">
+                <div class="gni-benchmark-panel">
+                    <div class="gni-panel-top"><span>Qwen-Image-Bench / public reference</span><a href="https://github.com/QwenLM/Qwen-Image-Bench#top-5-models" target="_blank" rel="noopener">Source ↗</a></div>
+                    <p class="gni-panel-intro">The same 0–100 scale makes the local run legible beside public image systems. The dashed row is the GPT Native Image project run and should be read as a project-level pipeline result.</p>
+                    <div class="gni-axis"><span>0</span><span>20</span><span>40</span><span>60</span><span>70</span></div>
+                    <div class="gni-bar-chart" role="img" aria-label="Qwen Image Bench comparison. GPT Image 2 64.69, Nano Banana 2.0 59.82, GPT Image 1.5 59.65, Nano Banana Pro 59.45, Qwen Image 2.0 Pro 57.84, GPT Native Image local run 34.02.">
+                        <div class="gni-bar-row"><span>GPT Image 2</span><div class="gni-bar-track"><i style="width:92.4%"></i></div><strong>64.69</strong></div>
+                        <div class="gni-bar-row"><span>Nano Banana 2.0</span><div class="gni-bar-track"><i style="width:85.5%"></i></div><strong>59.82</strong></div>
+                        <div class="gni-bar-row"><span>GPT Image 1.5</span><div class="gni-bar-track"><i style="width:85.2%"></i></div><strong>59.65</strong></div>
+                        <div class="gni-bar-row"><span>Nano Banana Pro</span><div class="gni-bar-track"><i style="width:84.9%"></i></div><strong>59.45</strong></div>
+                        <div class="gni-bar-row"><span>Qwen Image 2.0 Pro</span><div class="gni-bar-track"><i style="width:82.6%"></i></div><strong>57.84</strong></div>
+                        <div class="gni-bar-row gni-bar-row-local"><span>GPT Native Image</span><div class="gni-bar-track"><i style="width:48.6%"></i></div><strong>34.02</strong></div>
+                    </div>
+                    <p class="gni-chart-footnote">Public leaderboard values are rounded to two decimals. The local score uses the frozen Q-Judger run documented in the repository.</p>
+                </div>
+                <div class="gni-benchmark-panel gni-paired-panel">
+                    <div class="gni-panel-top"><span>Anonymous paired study / 25 tasks</span><span>same judge</span></div>
+                    <p class="gni-panel-intro">Each bar shows the share of tasks won, tied, or lost against GPT Image 2. This makes the existing 15—5—5 headline easier to read.</p>
+                    <div class="gni-pair-row"><div class="gni-pair-label"><span>Generation</span><b>0 / 2 / 23</b></div><div class="gni-pair-track"><i class="gni-pair-gni" style="width:0%"></i><i class="gni-pair-image" style="width:92%"></i><i class="gni-pair-tie" style="width:8%"></i></div><small>GNI wins · GPT Image 2 wins · ties</small></div>
+                    <div class="gni-pair-row"><div class="gni-pair-label"><span>Editing</span><b>15 / 5 / 5</b></div><div class="gni-pair-track"><i class="gni-pair-gni" style="width:60%"></i><i class="gni-pair-image" style="width:20%"></i><i class="gni-pair-tie" style="width:20%"></i></div><small>GNI wins · GPT Image 2 wins · ties</small></div>
+                    <div class="gni-legend"><span><i class="gni-pair-gni"></i>GPT Native Image</span><span><i class="gni-pair-image"></i>GPT Image 2</span><span><i class="gni-pair-tie"></i>Tie</span></div>
+                </div>
+            </div>
+            <p class="gni-evaluation-note">The paired study used 25 generation tasks and 25 editing tasks. Delivery records, frozen inputs, cost accounting, and offline verification are included in the repository so the result can be inspected beyond the headline score.</p>
         </section>
 
         <section class="gni-section gni-code-section reveal">
             <div class="gni-code-copy">
-                <p class="gni-eyebrow">05 / Replayable by design</p>
+                <p class="gni-eyebrow">07 / Replayable by design</p>
                 <h2>A result you can <em>run again.</em></h2>
                 <p>Plans are ordinary JSON. The same command can render a saved scene, change a single asset, or continue from the latest editable ORA project.</p>
             </div>
